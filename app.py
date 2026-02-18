@@ -19,6 +19,79 @@ def push(text):
         }
     )
 
+# # 1. Define the Professional CSS
+# career_css = """
+# footer {visibility: hidden}
+# .gradio-container {
+#     background-color: #f8fafc !important;
+# }
+# /* Style the chat window */
+# .chatbot {
+#     border-radius: 15px !important;
+#     border: 1px solid #e2e8f0 !important;
+# }
+# /* Style the input box */
+# textarea {
+#     border-radius: 10px !important;
+# }
+# /* Make the header look sharp */
+# h1 {
+#     font-family: 'Inter', sans-serif !important;
+#     color: #1e293b !important;
+# }
+# """
+    
+cyberpunk_lite_css = """
+footer {visibility: hidden}
+
+/* Deep Space Background */
+.gradio-container {
+    background-color: #0b0f19 !important;
+}
+
+/* Chat window - slight glassmorphism */
+.chatbot {
+    border: 1px solid #1e293b !important;
+    background: #111827 !important;
+    border-radius: 12px !important;
+}
+
+/* User Message - Cyber Blue */
+.user {
+    background-color: #1d4ed8 !important;
+    border: 1px solid #3b82f6 !important;
+    color: white !important;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Bot Message - Dark Slate */
+.bot {
+    background-color: #1f2937 !important;
+    color: #e5e7eb !important;
+    border: 1px solid #374151 !important;
+}
+
+/* Buttons with a subtle neon glow */
+button.primary {
+    background: linear-gradient(90deg, #3b82f6, #2563eb) !important;
+    border: none !important;
+    color: white !important;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.4) !important;
+    font-weight: bold !important;
+}
+
+button.primary:hover {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.6) !important;
+    transform: scale(1.02);
+}
+
+/* Modern Monospace Header */
+h1 {
+    color: #60a5fa !important;
+    font-family: 'Fira Code', monospace !important;
+    text-shadow: 0 0 8px rgba(96, 165, 250, 0.4) !important;
+}
+"""
 
 def record_user_details(email, name="Name not provided", notes="not provided"):
     push(f"Recording {name} with email {email} and notes {notes}")
@@ -128,7 +201,44 @@ If the user is engaging in discussion, try to steer them towards getting in touc
         return response.choices[0].message.content
     
 
+#if __name__ == "__main__":
+ #   me = Me()
+
+#    # 1. Define the theme outside the interface
+#     my_theme = gr.themes.Soft(primary_hue="blue", secondary_hue="slate")
+
+#     # 2. Use Blocks as the "Boss" container
+#     # This forces the theme and CSS onto everything inside it
+#     with gr.Blocks(theme=my_theme, css=career_css) as demo:
+#         gr.ChatInterface(
+#             fn=me.chat,
+#             title="Varun | Interactive Resume Bot",
+#             description="Inquire about my engineering background, projects, or skill set.",
+#             # We REMOVED 'theme=' and 'css=' from here to stop the error
+#         )
+    
+#     demo.launch()
 if __name__ == "__main__":
     me = Me()
-    gr.ChatInterface(me.chat).launch()
+    
+    # Using a modern Dark/Cyan theme as the base
+    my_theme = gr.themes.Soft(
+        primary_hue="cyan", 
+        neutral_hue="slate"
+    ).set(
+        body_background_fill="*neutral_950", # Darkest slate
+        block_background_fill="*neutral_900",
+    )
+
+    with gr.Blocks(theme=my_theme, css=cyberpunk_lite_css) as demo:
+        gr.Markdown("# 🤖 VARUN'S INTERACTIVE RESUME")
+        gr.ChatInterface(
+            fn=me.chat,
+            description="An AI-powered interface for exploring my professional journey, technical expertise, and career milestones",
+            examples=["Show me your tech stack", "Tell me about your most recent project"]
+        )
+    
+    demo.launch()    
+
+  #  gr.ChatInterface(me.chat).launch()
     
