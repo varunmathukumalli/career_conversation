@@ -41,57 +41,26 @@ def push(text):
 # }
 # """
     
-cyberpunk_lite_css = """
-/* Force the browser to treat this as dark mode */
-:root { color-scheme: dark !important; }
-
-/* Keep your existing styles below */
+adaptive_tech_css = """
 footer {visibility: hidden}
-.gradio-container {
-    background-color: #0b0f19 !important;
-}
 
-/* Chat window - slight glassmorphism */
+/* Round the chat bubbles for a modern feel */
 .chatbot {
-    border: 1px solid #1e293b !important;
-    background: #111827 !important;
-    border-radius: 12px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
 }
 
-/* User Message - Cyber Blue */
-.user {
-    background-color: #1d4ed8 !important;
-    border: 1px solid #3b82f6 !important;
-    color: white !important;
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3) !important;
+/* Subtle border that looks good on white or black */
+.gradio-container {
+    border: 1px solid rgba(128, 128, 128, 0.1) !important;
 }
 
-/* Bot Message - Dark Slate */
-.bot {
-    background-color: #1f2937 !important;
-    color: #e5e7eb !important;
-    border: 1px solid #374151 !important;
-}
-
-/* Buttons with a subtle neon glow */
-button.primary {
-    background: linear-gradient(90deg, #3b82f6, #2563eb) !important;
-    border: none !important;
-    color: white !important;
-    box-shadow: 0 0 15px rgba(37, 99, 235, 0.4) !important;
-    font-weight: bold !important;
-}
-
-button.primary:hover {
-    box-shadow: 0 0 25px rgba(59, 130, 246, 0.6) !important;
-    transform: scale(1.02);
-}
-
-/* Modern Monospace Header */
+/* Make the title pop with a gradient that works on both */
 h1 {
-    color: #60a5fa !important;
-    font-family: 'Fira Code', monospace !important;
-    text-shadow: 0 0 8px rgba(96, 165, 250, 0.4) !important;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800 !important;
 }
 """
 
@@ -223,32 +192,24 @@ If the user is engaging in discussion, try to steer them towards getting in touc
 if __name__ == "__main__":
     me = Me()
     
-    # 1. Define the theme (keeping your Cyberpunk base)
+    # Use 'Default' or 'Soft' without forcing dark background fills
+    # This allows Gradio to handle the 'switch' naturally
     my_theme = gr.themes.Soft(
-        primary_hue="cyan", 
-        neutral_hue="slate"
-    ).set(
-        body_background_fill="*neutral_950",
-        block_background_fill="*neutral_900",
+        primary_hue="blue", 
+        neutral_hue="slate",
+        font=[gr.themes.GoogleFont("Inter"), "ui-sans-serif", "system-ui"]
     )
 
-    # 2. JavaScript to force the 'dark' class on the browser body immediately
-    force_dark_js = """
-    window.onload = function() {
-        document.body.classList.add('dark');
-    };
-    """
-
-    with gr.Blocks(theme=my_theme, css=cyberpunk_lite_css) as demo:
+    with gr.Blocks(theme=my_theme, css=adaptive_tech_css) as demo:
         gr.Markdown("# 🤖 VARUN'S INTERACTIVE RESUME")
         gr.ChatInterface(
             fn=me.chat,
-            description="An AI-powered interface for exploring my professional journey, technical expertise, and career milestones",
+            description="An AI-powered interface for exploring my professional journey.",
             examples=["Show me your tech stack", "Tell me about your most recent project"]
         )
     
-    # 3. Pass the JS to the launch method
-    demo.launch(js=force_dark_js)   
+    # Remove the force_dark_js here so it respects user settings
+    demo.launch()  
 
   #  gr.ChatInterface(me.chat).launch()
     
