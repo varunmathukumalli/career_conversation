@@ -42,9 +42,11 @@ def push(text):
 # """
     
 cyberpunk_lite_css = """
-footer {visibility: hidden}
+/* Force the browser to treat this as dark mode */
+:root { color-scheme: dark !important; }
 
-/* Deep Space Background */
+/* Keep your existing styles below */
+footer {visibility: hidden}
 .gradio-container {
     background-color: #0b0f19 !important;
 }
@@ -221,14 +223,21 @@ If the user is engaging in discussion, try to steer them towards getting in touc
 if __name__ == "__main__":
     me = Me()
     
-    # Using a modern Dark/Cyan theme as the base
+    # 1. Define the theme (keeping your Cyberpunk base)
     my_theme = gr.themes.Soft(
         primary_hue="cyan", 
         neutral_hue="slate"
     ).set(
-        body_background_fill="*neutral_950", # Darkest slate
+        body_background_fill="*neutral_950",
         block_background_fill="*neutral_900",
     )
+
+    # 2. JavaScript to force the 'dark' class on the browser body immediately
+    force_dark_js = """
+    window.onload = function() {
+        document.body.classList.add('dark');
+    };
+    """
 
     with gr.Blocks(theme=my_theme, css=cyberpunk_lite_css) as demo:
         gr.Markdown("# 🤖 VARUN'S INTERACTIVE RESUME")
@@ -238,7 +247,8 @@ if __name__ == "__main__":
             examples=["Show me your tech stack", "Tell me about your most recent project"]
         )
     
-    demo.launch()    
+    # 3. Pass the JS to the launch method
+    demo.launch(js=force_dark_js)   
 
   #  gr.ChatInterface(me.chat).launch()
     
