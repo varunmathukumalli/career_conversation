@@ -1,0 +1,21 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Large model weights (if not using Git LFS)
+*.bin
+*.safetensors
+*.pth
+*.joblib
+
+# Sensitive data
+.env
+
+#myinfo
+me/
